@@ -13,16 +13,16 @@ int main() {
         return 1;
     }
 
-    int divisor = 0;
+    int counter_divisor = 0;
     int n2 = 1;
 
     while (n2 <= n) {
         if (n % n2 == 0)
-            divisor++;
+            counter_divisor++;
         n2++;
     }
 
-    if (divisor % 3 == 0)
+    if (counter_divisor % 3 == 0)
         cout << "The number of divisors is divisible by 3 " << endl;
     else
         cout << "The number of divisors is not divisible by 3 " << endl;
