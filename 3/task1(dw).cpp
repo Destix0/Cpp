@@ -7,17 +7,34 @@
 using namespace std;
 
 int main() {
-    double distance, percentage;
-    int last_distance;
+    double distance, last_distance, percentage;
 
-    cout << "Enter distance on first day: ";
-    cin >> distance;
+    cout << "Enter distance on first day (km): ";
+    if (!(cin >> distance) or distance <= 0) {
+        cout << "Invalid value" << endl;
+        return 1;
+    }
+
+    cin.ignore(10000, '\n');
 
     cout << "Enter %: ";
-    cin >> percentage;
+    if (!(cin >> percentage) or percentage <= 0) {
+        cout << "Invalid value" << endl;
+        return 1;
+    }
 
-    cout << "Enter distance on last day: ";
-    cin >> last_distance;
+    cin.ignore(10000, '\n');
+
+    cout << "Enter distance on last day (km): ";
+    if (!(cin >> last_distance) or last_distance <= 0) {
+        cout << "Invalid value" << endl;
+        return 1;
+    }
+
+    if (distance > last_distance) {
+        cout << "Answer: " << "1";
+        return 0;
+    }
 
     double total_distance = 0;
     int day = 1;
@@ -25,7 +42,7 @@ int main() {
     if (total_distance <= last_distance) {
         do {
             day++;
-            distance += distance * percentage;
+            distance += distance * percentage / 100;
             total_distance += distance;
         } while (total_distance <= last_distance);
     }
@@ -34,3 +51,4 @@ int main() {
 
     return 0;
 }
+

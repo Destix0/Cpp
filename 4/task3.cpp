@@ -14,17 +14,14 @@ int main() {
     }
 
     for (int i = n; i >= 2; i--) {
-        int divisor = 0;
-        int i2 = i;
+        int count_divisors = 0;
 
-        while (i2 <= i and i2 >= 2) {
-            if (i % i2 == 0)
-                divisor++;
-
-            i2--;
+        for (int divisor = 2; divisor < i; divisor++){
+            if (i % divisor == 0)
+                count_divisors++;
         }
 
-        if (divisor > 1) {
+        if (count_divisors > 1) {
             continue;
         }
 

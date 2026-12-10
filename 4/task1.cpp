@@ -1,7 +1,6 @@
 //Написать программу, которая находит сумму косинусов всех чисел от 1 до введенного n.
 
 #include <math.h>
-
 #include <iostream>
 
 using namespace std;
@@ -17,10 +16,8 @@ int main() {
 
     double sum_cos = 0.0;
 
-    if (n >= 1) {
-        for (int i = 1; i <= n; i++)
-            sum_cos += cos(i);
-    }
+    for (int i = 1; i <= n; i++)
+        sum_cos += cos(i);
 
     cout << "Sum of cosines = " << sum_cos << endl;
 

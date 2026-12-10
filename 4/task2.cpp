@@ -15,13 +15,9 @@ int main() {
 
     int k = 0;
 
-    if (n >= 1) {
-        for (int i = 1; i <= n; i++) {
-            if (i % 4 != 0)
-                continue;
+    for (int i = 4; i <= n; i+=4) {
 
-            k += 1;
-        }
+        k += 1;
     }
 
     cout << "Amount of numbers: " << k << endl;
