@@ -56,44 +56,37 @@ int main() {
         return 0;
     }
 
-
-    cout << '\n' << "Array: ";
-
-    bool found_zero = false;
-
-    for (int i = 0; i < size; i++) {
-        if (i == 0)
-            cout << "| ";
-        if (array[i] == 0) {
-            found_zero = true;
-        }
-        cout << array[i] << " | ";
-    }
-
-    if (!found_zero) {
-        cout << '\n' << "The array contains no zeros elements" << endl;
-        delete[] array;
-        return 0;
-    }
-
     if (array[size - 1] == 0) {
         cout << '\n' << "There are no elements after the last zero" << endl;
         delete[] array;
         return 0;
     }
 
-
+    int counter_zero = 0;
     double product_elements = array[size - 1];
 
     for (int i = size - 1; i > 0; i--) {
-        if (array[i - 1] != 0) {
+        if (array[i - 1] == 0) {
+            counter_zero++;
+        }
+        if (counter_zero < 1) {
             product_elements *= array[i - 1];
-        } else
-            break;
+        }
+    }
+
+    if (counter_zero == 0) {
+        cout << '\n' << "The array contains no zeros elements" << endl;
+        delete[] array;
+        return 0;
+    }
+
+    if (counter_zero == size - 1) {
+        cout << '\n' << "The array contains only one no zero element:" << product_elements << endl;
+        delete[] array;
+        return 0;
     }
 
     cout << '\n' << "Product elements after last zero: " << product_elements << endl;
-
 
     delete[] array;
 
