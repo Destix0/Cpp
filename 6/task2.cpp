@@ -54,41 +54,46 @@ int main() {
         cout << "Array is empty" << endl;
         delete[] array;
         return 0;
-    } else {
-        cout << '\n' << "Array: ";
-
-        bool found_zero = false;
-
-        for (int i = 0; i < size; i++) {
-            if (i == 0)
-                cout << "| ";
-            if (array[i] == 0) {
-                found_zero = true;
-            }
-            cout << array[i] << " | ";
-        }
-
-        if (!found_zero) {
-            cout << '\n' << "The array contains no zeros elements" << endl;
-            delete[] array;
-            return 0;
-        } else if (array[size - 1] == 0) {
-            cout << '\n' << "There are no elements after the last zero" << endl;
-            delete[] array;
-            return 0;
-        } else {
-            double product_elements = array[size - 1];
-
-            for (int i = size - 1; i > 0; i--) {
-                if (array[i - 1] != 0) {
-                    product_elements *= array[i - 1];
-                } else
-                    break;
-            }
-
-            cout << '\n' << "Product elements after last zero: " << product_elements << endl;
-        }
     }
+
+
+    cout << '\n' << "Array: ";
+
+    bool found_zero = false;
+
+    for (int i = 0; i < size; i++) {
+        if (i == 0)
+            cout << "| ";
+        if (array[i] == 0) {
+            found_zero = true;
+        }
+        cout << array[i] << " | ";
+    }
+
+    if (!found_zero) {
+        cout << '\n' << "The array contains no zeros elements" << endl;
+        delete[] array;
+        return 0;
+    }
+
+    if (array[size - 1] == 0) {
+        cout << '\n' << "There are no elements after the last zero" << endl;
+        delete[] array;
+        return 0;
+    }
+
+
+    double product_elements = array[size - 1];
+
+    for (int i = size - 1; i > 0; i--) {
+        if (array[i - 1] != 0) {
+            product_elements *= array[i - 1];
+        } else
+            break;
+    }
+
+    cout << '\n' << "Product elements after last zero: " << product_elements << endl;
+
 
     delete[] array;
 

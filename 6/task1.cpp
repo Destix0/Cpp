@@ -10,7 +10,7 @@ int main() {
     int capacity = 1;
     int size = 0;
 
-    auto *array = new double[capacity]();
+    auto array = new double[capacity]();
 
     bool stop = false;
 
@@ -30,7 +30,7 @@ int main() {
 
         cout << "Enter " << size + 1 << " element of array: ";
 
-        while (!(cin >> array[size]) or cin.peek() != '\n') {
+        while (!(cin >> array[size]) or cin.get() != '\n') {
             cin.clear();
 
             string word;
@@ -55,11 +55,15 @@ int main() {
         cout << "Array is empty" << endl;
         delete[] array;
         return 0;
-    } else if (size == 1) {
+    }
+
+    if (size == 1) {
         cout << "Array contains one element: " << *array << endl;
         delete[] array;
         return 0;
-    } else {
+    }
+
+
         cout << "Array:" << '\n';
 
         for (int i = 0; i < size; i++) {
@@ -84,11 +88,11 @@ int main() {
             cout << array[i] << " | ";
         }
 
-        double max_abs = abs(array[size - 1]);
+        double const MAX_ABS = abs(array[size - 1]);
         bool found_second_max = false;
 
         for (int i = size - 2; i >= 0; i--) {
-            if (abs(array[i]) < max_abs) {
+            if (abs(array[i]) < MAX_ABS) {
                 cout << '\n' << "Second max by abs: " << array[i] << endl;
                 found_second_max = true;
                 break;
@@ -98,7 +102,7 @@ int main() {
         if (!found_second_max) {
             cout << '\n' << "All elements have the same absolute value" << endl;
         }
-    }
+
 
     delete [] array;
 
