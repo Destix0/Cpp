@@ -81,7 +81,7 @@ int main() {
     }
 
     if (counter_zero == size - 1) {
-        cout << '\n' << "The array contains only one no zero element:" << product_elements << endl;
+        cout << '\n' << "The array contains only one no zero element: " << product_elements << endl;
         delete[] array;
         return 0;
     }

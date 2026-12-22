@@ -63,46 +63,39 @@ int main() {
         return 0;
     }
 
+    cout << "Array:" << '\n';
 
-        cout << "Array:" << '\n';
+    for (int i = 0; i < size; i++) {
+        if (i == 0)
+            cout << "| ";
+        cout << array[i] << " | ";
+    }
 
-        for (int i = 0; i < size; i++) {
-            if (i == 0)
-                cout << "| ";
-            cout << array[i] << " | ";
+    double max = 0;
+    int counter_equal = 1;
+
+    for (int i = 0; i < size; i++) {
+        if (abs(array[i]) > abs(array[i + 1]))
+            max = array[i];
+        if (abs(array[i]) == abs(array[i + 1]) and i < size - 1)
+            counter_equal++;
+    }
+
+    if (counter_equal == size) {
+        cout << '\n' << "All elements of the array are equal" << endl;
+        delete[] array;
+        return 0;
+    }
+
+    double second_max = 0;
+
+    for (int i = 0; i < size; i++) {
+        if (abs(array[i]) < abs(max) and abs(array[i]) > abs(second_max)) {
+            second_max = array[i];
         }
+    }
 
-        for (int j = 0; j < size - 1; j++) {
-            for (int i = 0; i < size - 1; i++) {
-                if (abs(array[i]) > abs(array[i + 1])) {
-                    swap(array[i], array[i + 1]);
-                }
-            }
-        }
-
-        cout << '\n' << "Array sorted by abs: " << '\n';
-
-        for (int i = 0; i < size; i++) {
-            if (i == 0)
-                cout << "| ";
-            cout << array[i] << " | ";
-        }
-
-        double const MAX_ABS = abs(array[size - 1]);
-        bool found_second_max = false;
-
-        for (int i = size - 2; i >= 0; i--) {
-            if (abs(array[i]) < MAX_ABS) {
-                cout << '\n' << "Second max by abs: " << array[i] << endl;
-                found_second_max = true;
-                break;
-            }
-        }
-
-        if (!found_second_max) {
-            cout << '\n' << "All elements have the same absolute value" << endl;
-        }
-
+    cout << '\n' << "Second max: " << second_max << endl;
 
     delete [] array;
 
